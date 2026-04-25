@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs
+.idea/
+.vscode/
+
+# Secrets
+.env
+*.env
+
+# Logs and runtime artifacts
+logs/
+*.log
+session_*/
+tool_calls.jsonl
+
+# Generated strategy outputs (per-run, not source)
+research-agent/research_agent/files/
+course/*/research_agent/files/
+
+# Build/dist
+build/
+dist/
+*.lock
+!uv.lock
+
+# One-shot release script (not part of the deliverable)
+_init-and-release.sh

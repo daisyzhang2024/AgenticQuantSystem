@@ -1,0 +1,40 @@
+[project]
+name = "trading-strategy-agent"
+version = "0.1.0"
+description = "Multi-agent trading strategy development system using Claude Agents SDK"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.1.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+backtest = [
+    "vectorbtpro[base] @ git+https://github.com/polakowo/vectorbt.pro.git",
+]
+live = [
+    "ib-insync>=0.9.86",
+]
+dev = [
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "autoflake>=2.0.0",
+]
+all = [
+    "trading-strategy-agent[backtest,live,dev]",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["research_agent*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
