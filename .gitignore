@@ -35,6 +35,3 @@ build/
 dist/
 *.lock
 !uv.lock
-
-# One-shot release script (not part of the deliverable)
-_init-and-release.sh
