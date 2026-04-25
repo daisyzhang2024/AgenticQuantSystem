@@ -1,6 +1,6 @@
 # Agentic Quant System
 
-> **Not financial advice.** Nothing in this repository is investment, legal, tax, or other professional advice. See [research-agent/docs/DISCLAIMER.md](research-agent/docs/DISCLAIMER.md).
+> **Not financial advice.** Nothing in this repository is investment, legal, tax, or other professional advice. See [docs/DISCLAIMER.md](docs/DISCLAIMER.md).
 
 > **Private course materials.** Licensed for enrolled students only. Sharing, publication, and reuse are not permitted. See [LICENSE.md](LICENSE.md).
 

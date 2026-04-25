@@ -30,6 +30,9 @@ tool_calls.jsonl
 research-agent/research_agent/files/
 course/*/research_agent/files/
 
+# Internal planning docs — never committed at any level
+**/docs/plans/
+
 # Build/dist
 build/
 dist/
