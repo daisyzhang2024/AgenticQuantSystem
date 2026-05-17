@@ -147,7 +147,7 @@ implementations/{strategy_name}_ib.py
 
 ```bash
 cd research-agent
-cp .env.example .env                 # add ANTHROPIC_API_KEY and GH_TOKEN
+cp .env.example .env                 # add ANTHROPIC_API_KEY and GITHUB_TOKEN
 uv sync --extra all                  # base + VBT Pro + IB_insync + dev tools
 uv run python research_agent/agent.py
 ```

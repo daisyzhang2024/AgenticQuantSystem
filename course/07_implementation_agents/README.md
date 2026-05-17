@@ -30,7 +30,7 @@ VBT Pro installs from a private GitHub repository. You need a GitHub Personal Ac
 Add it to your `.env` file:
 
 ```
-GH_TOKEN=ghp_your_token_here
+GITHUB_TOKEN=ghp_your_token_here
 ```
 
 Then install and run:
