@@ -7,17 +7,16 @@ from importlib import metadata
 
 from dotenv import load_dotenv
 
-# (import_name, distribution_name, extra_group)
 REQUIRED_ENV = ["ANTHROPIC_API_KEY", "GITHUB_TOKEN"]
 
 REQUIRED = [
-    ("claude_agent_sdk", "claude-agent-sdk", "base"),
-    ("dotenv", "python-dotenv", "base"),
-    ("vectorbtpro", "vectorbtpro", "backtest"),
-    ("ib_insync", "ib_insync", "live"),
-    ("black", "black", "dev"),
-    ("isort", "isort", "dev"),
-    ("autoflake", "autoflake", "dev"),
+    ("claude_agent_sdk", "claude-agent-sdk"),
+    ("dotenv", "python-dotenv"),
+    ("vectorbtpro", "vectorbtpro"),
+    ("ib_insync", "ib_insync"),
+    ("black", "black"),
+    ("isort", "isort"),
+    ("autoflake", "autoflake"),
 ]
 
 
@@ -47,29 +46,27 @@ def main() -> int:
     print(f"OK    python {sys.version.split()[0]}")
 
     missing = []
-    for import_name, dist_name, group in REQUIRED:
+    for import_name, dist_name in REQUIRED:
         ok, info = check(import_name, dist_name)
         status = "OK  " if ok else "FAIL"
-        print(f"{status}  [{group:<8}] {dist_name:<22} {info}")
+        print(f"{status}  {dist_name:<22} {info}")
         if not ok:
-            missing.append((dist_name, group))
+            missing.append(dist_name)
 
     print()
     missing_env = []
     for name in REQUIRED_ENV:
         value = os.environ.get(name)
         if value:
-            print(f"OK    [env     ] {name:<22} {mask(value)}")
+            print(f"OK    {name:<22} {mask(value)}")
         else:
-            print(f"FAIL  [env     ] {name:<22} not set")
+            print(f"FAIL  {name:<22} not set")
             missing_env.append(name)
 
     print()
     if missing or missing_env:
         if missing:
-            groups = sorted({g for _, g in missing})
-            hint = "uv sync --extra all" if "backtest" in groups or "live" in groups else "uv sync"
-            print(f"{len(missing)} package(s) missing — run: {hint}")
+            print(f"{len(missing)} package(s) missing — run: uv sync")
         if missing_env:
             print(f"{len(missing_env)} env var(s) missing — set in .env: {', '.join(missing_env)}")
         return 1

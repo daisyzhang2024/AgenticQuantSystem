@@ -4604,45 +4604,28 @@ wheels = [
 
 [[package]]
 name = "trading-strategy-agent"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
 dependencies = [
+    { name = "autoflake" },
+    { name = "black" },
     { name = "claude-agent-sdk" },
+    { name = "ib-insync" },
+    { name = "isort" },
     { name = "python-dotenv" },
-]
-
-[package.optional-dependencies]
-all = [
-    { name = "autoflake" },
-    { name = "black" },
-    { name = "ib-insync" },
-    { name = "isort" },
     { name = "vectorbtpro", extra = ["base"] },
-]
-backtest = [
-    { name = "vectorbtpro", extra = ["base"] },
-]
-dev = [
-    { name = "autoflake" },
-    { name = "black" },
-    { name = "isort" },
-]
-live = [
-    { name = "ib-insync" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "autoflake", marker = "extra == 'dev'", specifier = ">=2.0.0" },
-    { name = "black", marker = "extra == 'dev'", specifier = ">=23.0.0" },
+    { name = "autoflake", specifier = ">=2.0.0" },
+    { name = "black", specifier = ">=23.0.0" },
     { name = "claude-agent-sdk", specifier = ">=0.1.0" },
-    { name = "ib-insync", marker = "extra == 'live'", specifier = ">=0.9.86" },
-    { name = "isort", marker = "extra == 'dev'", specifier = ">=5.12.0" },
+    { name = "ib-insync", specifier = ">=0.9.86" },
+    { name = "isort", specifier = ">=5.12.0" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
-    { name = "trading-strategy-agent", extras = ["backtest", "live", "dev"], marker = "extra == 'all'" },
-    { name = "vectorbtpro", extras = ["base"], marker = "extra == 'backtest'", git = "https://github.com/polakowo/vectorbt.pro.git" },
+    { name = "vectorbtpro", extras = ["base"], git = "https://github.com/polakowo/vectorbt.pro.git" },
 ]
-provides-extras = ["backtest", "live", "dev", "all"]
 
 [[package]]
 name = "traitlets"
