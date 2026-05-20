@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "claude-agent-sdk>=0.1.0",
     "python-dotenv>=1.0.0",
-    "vectorbtpro[base] @ git+https://github.com/polakowo/vectorbt.pro.git",
+    "vectorbt",
     "ib-insync>=0.9.86",
     "black>=23.0.0",
     "isort>=5.12.0",
